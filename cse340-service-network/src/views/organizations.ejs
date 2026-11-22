@@ -6,6 +6,8 @@
     <h1>
       <%= title %>
     </h1>
+    <%- include('partials/messages') %>
+    <p><a class="action-link" href="/new-organization">+ Create New Organization</a></p>
 
     <p>Here are a few of our partner organizations:</p>
 
@@ -16,7 +18,7 @@
           <article class="card">
 
             <a href="/organization/<%= org.organization_id %>" aria-label="View details for <%= org.name %>">
-              <img src="/images/<%= org.logo_filename %>" alt="<%= org.name %> logo">
+              <% if (org.logo_filename) { %><img src="/images/<%= org.logo_filename %>" alt="<%= org.name %> logo"><% } %>
             </a>
 
             <h2>

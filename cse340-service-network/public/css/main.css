@@ -228,3 +228,21 @@ h3 {
     outline: 3px solid #007c6c;
     outline-offset: 3px;
 }
+
+/* Week 04: forms, actions and status messages */
+.edit-form { max-width: 740px; padding: 1.5rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; margin: 1rem 0 2rem; }
+.form-group { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.2rem; }
+.form-group label, fieldset legend { font-weight: 700; }
+.form-group input, .form-group textarea, .form-group select { box-sizing: border-box; width: 100%; padding: .75rem; border: 1px solid #64748b; border-radius: 6px; font: inherit; color: #172033; background: #fff; }
+.form-group small { color: #475569; }
+.edit-form button, .action-link { display: inline-block; background: #164e63; color: white; border: none; border-radius: 7px; padding: .7rem 1rem; text-decoration: none; font: inherit; font-weight: 700; cursor: pointer; }
+.edit-form button:hover, .action-link:hover { background: #0e3444; color: white; }
+.form-cancel { margin-left: 1rem; }
+.flash { border-radius: 7px; padding: .85rem 1rem; margin: 1rem 0; border: 1px solid; }
+.flash-success { background: #f0fdf4; border-color: #15803d; color: #14532d; }
+.flash-error { background: #fef2f2; border-color: #b91c1c; color: #7f1d1d; }
+.checkbox-row { display:block; margin: .8rem 0; }
+.checkbox-row input { width: auto; margin-right: .5rem; }
+.edit-form fieldset { border: 1px solid #94a3b8; border-radius: 7px; padding: 1rem; margin-bottom: 1.2rem; }
+:focus-visible { outline: 3px solid #0e7490; outline-offset: 2px; }
+@media(max-width:600px) { .edit-form { padding: 1rem; } }

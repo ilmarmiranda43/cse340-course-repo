@@ -1,8 +1,11 @@
+import 'dotenv/config';
 
 import express from 'express';
 import { fileURLToPath } from 'url';
 import path from 'path';
 import router from './src/routes.js';
+import session from 'express-session';
+import flash from 'connect-flash';
 
 const nodeEnv =
   process.env.NODE_ENV?.toLowerCase() || 'development';
@@ -13,6 +16,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+if (nodeEnv === 'production') app.set('trust proxy', 1);
+if (!process.env.SESSION_SECRET) { throw new Error('SESSION_SECRET must be configured in the environment.'); }
 
 // Static files
 app.use(express.static(path.join(__dirname, 'public')));
@@ -22,6 +27,29 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'src/views'));
 
 // Application routes
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production'
+  }
+}));
+
+app.use(flash());
+
+app.use((req, res, next) => {
+  res.locals.successMessages = req.flash('success');
+  res.locals.errorMessages = req.flash('error');
+  next();
+});
+
+
 app.use(router);
 
 // 404 - Page Not Found
@@ -31,11 +59,15 @@ app.use((req, res, next) => {
   next(error);
 });
 
-// Global error handler
+/// Global error handler
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-
   const status = err.status === 404 ? 404 : 500;
+
+  if (status === 404) {
+    console.warn(`404 - Route not found: ${req.method} ${req.originalUrl}`);
+  } else {
+    console.error('Internal Server Error:', err.stack);
+  }
 
   res.status(status).render(
     status === 404 ? '404' : '500',

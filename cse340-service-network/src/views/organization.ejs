@@ -45,6 +45,9 @@
         </div>
 
         <article class="detail-card organization-detail-card">
+        <%- include('partials/messages') %>
+        <p><a class="action-link" href="/edit-organization/<%= organization.organization_id %>">Edit Organization</a></p>
+
 
             <% if (organization.logo_filename) { %>
                 <div class="organization-logo-container">

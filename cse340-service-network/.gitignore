@@ -18,3 +18,5 @@ node_modules/
 
 # Temporary test files
 test-db.js
+# Keep the public sample of required environment variables
+!.env.example

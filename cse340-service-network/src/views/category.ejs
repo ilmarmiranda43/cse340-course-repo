@@ -35,6 +35,9 @@
         </div>
 
         <% if (projects.length> 0) { %>
+        <%- include('partials/messages') %>
+        <p><a class="action-link" href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
+
             <div class="project-grid">
 
                 <% projects.forEach((project)=> { %>

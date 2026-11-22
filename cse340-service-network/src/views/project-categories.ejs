@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<main class="container page-content">
+  <h1>Manage Categories: <%= project.title %></h1>
+  <p>Check the categories that belong to this project. Uncheck a category to remove it.</p>
+  <%- include('partials/messages') %>
+  <%- include('partials/form-errors', {errors}) %>
+  <form class="edit-form" method="post" action="/project/<%= project.project_id %>/categories">
+    <fieldset><legend>Available categories</legend>
+      <% if (!categories.length) { %><p>No categories available. <a href="/new-category">Create a category</a>.</p><% } %>
+      <% categories.forEach(category => { %>
+        <label class="checkbox-row"><input type="checkbox" name="category_ids" value="<%= category.category_id %>" <%= selectedIds.includes(String(category.category_id)) ? 'checked' : '' %>> <%= category.name %></label>
+      <% }); %>
+    </fieldset>
+    <button type="submit">Save Categories</button>
+    <a class="form-cancel" href="/project/<%= project.project_id %>">Cancel</a>
+  </form>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<main class="container page-content">
+  <h1><%= title %></h1>
+  <%- include('partials/messages') %>
+  <%- include('partials/form-errors', {errors}) %>
+  <form class="edit-form" action="<%= action %>" method="post">
+    <div class="form-group"><label for="name">Category Name</label>
+    <input id="name" name="name" required maxlength="100" value="<%= category.name || '' %>" aria-describedby="category-hint">
+    <small id="category-hint">Maximum 100 characters. The server also requires a minimum of 3 characters.</small></div>
+    <button type="submit">Save Category</button>
+    <a class="form-cancel" href="/categories">Cancel</a>
+  </form>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<main class="container page-content">
+  <h1><%= title %></h1>
+  <%- include('partials/messages') %>
+  <%- include('partials/form-errors', {errors}) %>
+  <form class="edit-form" action="<%= action %>" method="post">
+    <div class="form-group"><label for="title">Project Title</label>
+      <input id="title" name="title" required maxlength="200" value="<%= project.title || '' %>"></div>
+    <div class="form-group"><label for="description">Description</label>
+      <textarea id="description" name="description" required rows="5"><%= project.description || '' %></textarea></div>
+    <div class="form-group"><label for="location">Location</label>
+      <input id="location" name="location" required maxlength="200" value="<%= project.location || '' %>"></div>
+    <div class="form-group"><label for="date">Project Date</label>
+      <input id="date" name="date" type="date" required value="<%= dateForInput(project.date) %>"></div>
+    <div class="form-group"><label for="organization_id">Partner Organization</label>
+      <select id="organization_id" name="organization_id" required>
+        <option value="">Choose an organization</option>
+        <% organizations.forEach(org => { %>
+          <option value="<%= org.organization_id %>" <%= String(project.organization_id) === String(org.organization_id) ? 'selected' : '' %>><%= org.name %></option>
+        <% }); %>
+      </select></div>
+    <button type="submit">Save Project</button>
+    <a class="form-cancel" href="/projects">Cancel</a>
+  </form>
+</main>
+<%- include('partials/footer') %>

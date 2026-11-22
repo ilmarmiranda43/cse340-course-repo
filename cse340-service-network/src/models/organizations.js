@@ -76,3 +76,22 @@ export const getProjectsByOrganization = async (organizationId) => {
         throw error;
     }
 };
+
+
+export const createOrganization = async ({ name, description, contact_email, logo_filename }) => {
+  const result = await pool.query(
+    `INSERT INTO organization (name, description, contact_email, logo_filename)
+     VALUES ($1, $2, $3, $4) RETURNING organization_id`,
+    [name, description, contact_email, logo_filename || '']
+  );
+  return result.rows[0];
+};
+
+export const updateOrganization = async (id, { name, description, contact_email, logo_filename }) => {
+  const result = await pool.query(
+    `UPDATE organization SET name=$1, description=$2, contact_email=$3, logo_filename=$4
+     WHERE organization_id=$5 RETURNING organization_id`,
+    [name, description, contact_email, logo_filename || '', id]
+  );
+  return result.rows[0] || null;
+};

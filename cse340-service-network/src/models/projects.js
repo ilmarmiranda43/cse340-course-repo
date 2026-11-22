@@ -87,3 +87,22 @@ export const getProjectDetails = async (id) => {
     throw error;
   }
 };
+
+
+export const createProject = async ({ organization_id, title, description, location, date }) => {
+  const result = await pool.query(
+    `INSERT INTO project (organization_id, title, description, location, date)
+     VALUES ($1,$2,$3,$4,$5) RETURNING project_id`,
+    [organization_id, title, description, location, date]
+  );
+  return result.rows[0];
+};
+
+export const updateProject = async (id, { organization_id, title, description, location, date }) => {
+  const result = await pool.query(
+    `UPDATE project SET organization_id=$1, title=$2, description=$3, location=$4, date=$5
+     WHERE project_id=$6 RETURNING project_id`,
+    [organization_id, title, description, location, date, id]
+  );
+  return result.rows[0] || null;
+};

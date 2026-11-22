@@ -44,6 +44,9 @@
     </div>
 
     <article class="detail-card">
+    <%- include('partials/messages') %>
+    <p><a class="action-link" href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+
 
       <span class="card-tag">COMMUNITY SERVICE</span>
 
@@ -110,10 +113,7 @@
             <p>No categories assigned to this project.</p>
             <% } %>
       </section>
-
-    </article>
-
-    </div>
+      <p><a class="action-link" href="/project/<%= project.project_id %>/categories">Manage Categories</a></p>
 
     </article>
 

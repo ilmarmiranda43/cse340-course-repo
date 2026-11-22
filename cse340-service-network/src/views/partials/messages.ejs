@@ -1,0 +1,6 @@
+<% if (typeof successMessages !== 'undefined' && successMessages.length) { %>
+  <% successMessages.forEach(message => { %><p class="flash flash-success" role="status"><%= message %></p><% }); %>
+<% } %>
+<% if (typeof errorMessages !== 'undefined' && errorMessages.length) { %>
+  <% errorMessages.forEach(message => { %><p class="flash flash-error" role="alert"><%= message %></p><% }); %>
+<% } %>

@@ -94,4 +94,45 @@ export const getProjectsByCategory = async (categoryId) => {
         throw error;
     }
 };
+export const createCategory = async (name) => {
+    const result = await pool.query(
+        `INSERT INTO category (name)
+     VALUES ($1)
+     RETURNING category_id, name`,
+        [name]
+    );
+    return result.rows[0];
+};
 
+export const updateCategory = async (id, name) => {
+    const result = await pool.query(
+        `UPDATE category
+     SET name = $1
+     WHERE category_id = $2
+     RETURNING category_id, name`,
+        [name, id]
+    );
+    return result.rows[0] || null;
+};
+
+
+
+export const setProjectCategories = async (projectId, categoryIds) => {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('DELETE FROM project_category WHERE project_id=$1', [projectId]);
+    for (const categoryId of categoryIds) {
+      await client.query(
+        'INSERT INTO project_category (project_id, category_id) VALUES ($1,$2)',
+        [projectId, categoryId]
+      );
+    }
+    await client.query('COMMIT');
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
+};
