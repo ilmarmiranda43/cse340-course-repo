@@ -34,65 +34,77 @@
             <p>Explore service projects in this category.</p>
         </div>
 
-        <% if (projects.length> 0) { %>
         <%- include('partials/messages') %>
-        <p><a class="action-link" href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
 
-            <div class="project-grid">
+            <p>
+                <a class="action-link" href="/edit-category/<%= category.category_id %>">
+                    Edit Category
+                </a>
+            </p>
 
-                <% projects.forEach((project)=> { %>
-                    <article class="project-card">
+            <% if (projects.length> 0) { %>
 
-                        <div class="card-content">
-                            <span class="card-tag">SERVICE PROJECT</span>
+                <div class="project-grid">
 
-                            <h2>
-                                <a href="/project/<%= project.project_id %>">
-                                    <%= project.title %>
-                                </a>
-                            </h2>
+                    <% projects.forEach((project)=> { %>
 
-                            <p class="card-description">
-                                <%= project.description %>
-                            </p>
+                        <article class="project-card">
 
-                            <div class="card-details">
-                                <p>
-                                    <strong>Location:</strong>
-                                    <%= project.location %>
+                            <div class="card-content">
+                                <span class="card-tag">SERVICE PROJECT</span>
+
+                                <h2>
+                                    <a href="/project/<%= project.project_id %>">
+                                        <%= project.title %>
+                                    </a>
+                                </h2>
+
+                                <p class="card-description">
+                                    <%= project.description %>
                                 </p>
-                            </div>
 
-                            <div class="card-footer">
-                                <span>Partner Organization</span>
-                                <a href="/organization/<%= project.organization_id %>">
-                                    <%= project.organization_name %>
+                                <div class="card-details">
+                                    <p>
+                                        <strong>Location:</strong>
+                                        <%= project.location %>
+                                    </p>
+                                </div>
+
+                                <div class="card-footer">
+                                    <span>Partner Organization</span>
+                                    <a href="/organization/<%= project.organization_id %>">
+                                        <%= project.organization_name %>
+                                    </a>
+                                </div>
+
+                                <a class="details-link" href="/project/<%= project.project_id %>">
+                                    View Project Details &rarr;
                                 </a>
                             </div>
 
-                            <a class="details-link" href="/project/<%= project.project_id %>">
-                                View Project Details &rarr;
+                        </article>
+
+                        <% }); %>
+
+                </div>
+
+                <% } else { %>
+
+                    <div class="empty-state">
+                        <h2>No Projects Available</h2>
+                        <p>There are no projects in this category yet.</p>
+                    </div>
+
+                    <% } %>
+
+                        <div class="detail-navigation">
+                            <a class="back-link" href="/categories">
+                                &larr; Back to Categories
                             </a>
                         </div>
 
-                    </article>
-                    <% }); %>
-
-            </div>
-            <% } else { %>
-                <div class="empty-state">
-                    <h2>No Projects Available</h2>
-                    <p>There are no projects in this category yet.</p>
-                </div>
-                <% } %>
-
-                    <div class="detail-navigation">
-                        <a class="back-link" href="/categories">
-                            &larr; Back to Categories
-                        </a>
-                    </div>
-
     </main>
+
 </body>
 
 </html>

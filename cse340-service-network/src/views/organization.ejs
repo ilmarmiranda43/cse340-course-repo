@@ -45,63 +45,66 @@
         </div>
 
         <article class="detail-card organization-detail-card">
-        <%- include('partials/messages') %>
-        <p><a class="action-link" href="/edit-organization/<%= organization.organization_id %>">Edit Organization</a></p>
+            <%- include('partials/messages') %>
+                <p><a class="action-link" href="/edit-organization/<%= organization.organization_id %>">Edit
+                        Organization</a></p>
 
 
-            <% if (organization.logo_filename) { %>
-                <div class="organization-logo-container">
+                <% if (organization.logo_filename) { %>
+                    <div class="organization-logo-container">
 
-                    <img class="organization-logo" src="/images/<%= organization.logo_filename %>"
-                        alt="<%= organization.name %> logo">
+                        <img class="organization-logo"
+                            src="/images/<%= organization.logo_filename || 'organization-placeholder.png' %>"
+                            alt="<%= organization.name %> logo"
+                            onerror="this.onerror=null;this.src='/images/organization-placeholder.png';">
+                    </div>
 
-                </div>
-                <% } %>
+                    <% } %>
 
-                    <span class="card-tag">PARTNER ORGANIZATION</span>
+                        <span class="card-tag">PARTNER ORGANIZATION</span>
 
-                    <h2>About the Organization</h2>
+                        <h2>About the Organization</h2>
 
-                    <p class="detail-description">
-                        <%= organization.description || 'No description available.' %>
-                    </p>
+                        <p class="detail-description">
+                            <%= organization.description || 'No description available.' %>
+                        </p>
 
-                    <% if (organization.contact_email) { %>
-                        <div class="detail-organization">
+                        <% if (organization.contact_email) { %>
+                            <div class="detail-organization">
 
-                            <span class="detail-label">CONTACT EMAIL</span>
+                                <span class="detail-label">CONTACT EMAIL</span>
 
-                            <p>
-                                <a class="organization-email" href="mailto:<%= organization.contact_email %>">
-                                    <%= organization.contact_email %>
-                                </a>
-                            </p>
+                                <p>
+                                    <a class="organization-email" href="mailto:<%= organization.contact_email %>">
+                                        <%= organization.contact_email %>
+                                    </a>
+                                </p>
 
-                        </div>
-                        <% } %>
+                            </div>
+                            <% } %>
 
-                            <!-- ORGANIZATION SERVICE PROJECTS - WEEK 03 -->
-                            <section class="detail-organization">
+                                <!-- ORGANIZATION SERVICE PROJECTS - WEEK 03 -->
+                                <section class="detail-organization">
 
-                                <span class="detail-label">OUR SERVICE PROJECTS</span>
+                                    <span class="detail-label">OUR SERVICE PROJECTS</span>
 
-                                <% if (projects && projects.length> 0) { %>
+                                    <% if (projects && projects.length> 0) { %>
 
-                                    <ul class="related-projects">
-                                        <% projects.forEach((project)=> { %>
-                                            <li>
-                                                <a href="/project/<%= project.project_id %>">
-                                                    <%= project.title %>
-                                                </a>
-                                            </li>
-                                            <% }); %>
-                                    </ul>
+                                        <ul class="related-projects">
+                                            <% projects.forEach((project)=> { %>
+                                                <li>
+                                                    <a href="/project/<%= project.project_id %>">
+                                                        <%= project.title %>
+                                                    </a>
+                                                </li>
+                                                <% }); %>
+                                        </ul>
 
-                                    <% } else { %>
-                                        <p>No service projects registered yet.</p>
-                                        <% } %>
+                                        <% } else { %>
+                                            <p>No service projects registered yet.</p>
+                                            <% } %>
 
-                            </section>
+                                </section>
 
         </article>
 

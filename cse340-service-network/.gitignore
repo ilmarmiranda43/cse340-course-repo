@@ -2,6 +2,7 @@
 !.env.example
 .DS_Store
 
+gerar_chave.py
 
 # Text files
 *.txt
