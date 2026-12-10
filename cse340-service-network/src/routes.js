@@ -51,6 +51,11 @@ router.post(
   saveProject
 );
 
+import {
+  volunteerForProject,
+  cancelVolunteering
+} from './controllers/volunteering.js';
+
 router.get('/edit-project/:id', showEditProjectForm);
 router.post('/edit-project/:id', projectValidation, saveProjectChanges);
 router.get('/project/:id/categories', showProjectCategoriesForm);
@@ -82,6 +87,20 @@ router.get(
   requireLogin,
   requireRole('admin'),
   showUsers
+);
+
+// Week 06 - Volunteering routes
+
+router.post(
+  '/project/:id/volunteer',
+  requireLogin,
+  volunteerForProject
+);
+
+router.post(
+  '/project/:id/volunteer/remove',
+  requireLogin,
+  cancelVolunteering
 );
 
 export default router;

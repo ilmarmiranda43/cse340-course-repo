@@ -6,6 +6,10 @@ import {
     getUsers
 } from '../models/users.js';
 
+import {
+    getVolunteerProjects
+} from '../models/volunteering.js';
+
 // Display registration page
 const showUserRegistrationForm = (req, res) => {
     res.render('register', {
@@ -178,15 +182,26 @@ const requireRole = (role) => {
 };
 
 // Display the user's dashboard
-const showDashboard = (req, res) => {
-    const { name, email, role_name } = req.session.user;
+const showDashboard = async (req, res, next) => {
+    try {
+        const user = req.session.user;
 
-    res.render('dashboard', {
-        title: 'Dashboard',
-        name,
-        email,
-        role: role_name
-    });
+        const volunteerProjects = await getVolunteerProjects(
+            user.user_id
+        );
+
+        res.render('dashboard', {
+            title: 'Dashboard',
+            name: user.name,
+            email: user.email,
+            role: user.role_name,
+            user,
+            volunteerProjects
+        });
+
+    } catch (error) {
+        next(error);
+    }
 };
 
 // Display all registered users

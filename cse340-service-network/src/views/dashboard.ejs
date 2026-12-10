@@ -62,6 +62,77 @@
 
             <% } %>
 
+                <!-- WEEK 06 - MY VOLUNTEERING PROJECTS -->
+
+                <section id="volunteering" class="volunteer-dashboard">
+
+                    <h2>My Volunteering Projects</h2>
+
+                    <% if (volunteerProjects.length===0) { %>
+
+                        <p>
+                            You have not volunteered for any projects yet.
+                        </p>
+
+                        <a href="/projects">
+                            Explore Available Projects
+                        </a>
+
+                        <% } else { %>
+
+                            <p>
+                                You are volunteering for
+                                <%= volunteerProjects.length %>
+                                    project(s).
+                            </p>
+
+                            <div class="volunteer-grid">
+
+                                <% volunteerProjects.forEach(project=> { %>
+
+                                    <article class="volunteer-card">
+
+                                        <h3>
+                                            <a href="/project/<%= project.project_id %>">
+                                                <%= project.title %>
+                                            </a>
+                                        </h3>
+
+                                        <p>
+                                            <strong>Organization:</strong>
+                                            <%= project.organization_name %>
+                                        </p>
+
+                                        <p>
+                                            <strong>Location:</strong>
+                                            <%= project.location %>
+                                        </p>
+
+                                        <p>
+                                            <strong>Date:</strong>
+                                            <%= new Date(project.date) .toISOString() .slice(0, 10) %>
+                                        </p>
+
+                                        <form action="/project/<%= project.project_id %>/volunteer/remove"
+                                            method="POST">
+                                            <input type="hidden" name="returnTo" value="dashboard">
+
+                                            <button type="submit" class="volunteer-button volunteer-remove">
+                                                Remove Volunteering
+                                            </button>
+
+                                        </form>
+
+                                    </article>
+
+                                    <% }); %>
+
+                            </div>
+
+                            <% } %>
+
+                </section>
+
     </main>
 
     <%- include('partials/footer') %>

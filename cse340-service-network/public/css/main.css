@@ -465,3 +465,89 @@ fieldset legend {
         padding: 0.7rem;
     }
 }
+
+/* =============================================
+   WEEK 06 - VOLUNTEERING
+   ============================================= */
+
+.volunteer-section,
+.volunteer-dashboard {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.volunteer-status {
+    color: #166534;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.volunteer-button {
+    display: inline-block;
+    background-color: #166534;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.volunteer-button:hover {
+    background-color: #14532d;
+}
+
+.volunteer-remove {
+    background-color: #b91c1c;
+}
+
+.volunteer-remove:hover {
+    background-color: #991b1b;
+}
+
+.volunteer-button:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.volunteer-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.volunteer-card {
+    padding: 1.25rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.volunteer-card h3 {
+    margin-bottom: 1rem;
+}
+
+.volunteer-card p {
+    margin-bottom: 0.75rem;
+}
+
+.volunteer-card form {
+    margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+
+    .volunteer-section,
+    .volunteer-dashboard {
+        padding: 1rem;
+    }
+
+    .volunteer-button {
+        width: 100%;
+    }
+}

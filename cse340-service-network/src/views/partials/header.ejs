@@ -16,19 +16,6 @@
 </head>
 
 <body>
-  <div id="auth-debug" data-logged-in="<%= isLoggedIn %>" data-admin="<%= isAdmin %>"
-    data-role-name="<%= user?.role_name ?? 'undefined' %>" hidden>
-  </div>
-
-  <script>
-    const authDebug = document.getElementById('auth-debug');
-
-    console.log('========== AUTH DEBUG ==========');
-    console.log('isLoggedIn:', authDebug.dataset.loggedIn);
-    console.log('isAdmin:', authDebug.dataset.admin);
-    console.log('role_name:', authDebug.dataset.roleName);
-    console.log('================================');
-  </script>
 
   <header class="site-header">
     <div class="container header-content">

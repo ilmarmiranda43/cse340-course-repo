@@ -60,14 +60,6 @@ app.use((req, res, next) => {
   res.locals.isAdmin =
     req.session?.user?.role_name === 'admin';
 
-  // Authentication debug
-  console.log('========== SESSION DEBUG ==========');
-  console.log('Route:', req.path);
-  console.log('Role Name:', req.session?.user?.role_name);
-  console.log('Is Logged In:', res.locals.isLoggedIn);
-  console.log('Is Admin:', res.locals.isAdmin);
-  console.log('===================================');
-
   next();
 });
 

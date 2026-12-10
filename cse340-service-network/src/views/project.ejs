@@ -117,7 +117,55 @@
               <p>No categories assigned to this project.</p>
               <% } %>
         </section>
-        <p><a class="action-link" href="/project/<%= project.project_id %>/categories">Manage Categories</a></p>
+        </section>
+
+        <p>
+          <a class="action-link" href="/project/<%= project.project_id %>/categories">
+            Manage Categories
+          </a>
+        </p>
+
+        <!-- WEEK 06 - VOLUNTEERING -->
+
+        <% if (isLoggedIn) { %>
+
+          <section class="volunteer-section">
+
+            <h2>Volunteering</h2>
+
+            <% if (isVolunteering) { %>
+
+              <p class="volunteer-status">
+                You are volunteering for this project!
+              </p>
+
+              <form action="/project/<%= project.project_id %>/volunteer/remove" method="POST">
+                <input type="hidden" name="returnTo" value="project">
+
+                <button type="submit" class="volunteer-button volunteer-remove">
+                  Remove Volunteering
+                </button>
+              </form>
+
+              <% } else { %>
+
+                <p>
+                  Would you like to volunteer for this project?
+                </p>
+
+                <form action="/project/<%= project.project_id %>/volunteer" method="POST">
+                  <button type="submit" class="volunteer-button">
+                    Volunteer for This Project
+                  </button>
+                </form>
+
+                <% } %>
+
+          </section>
+
+          <% } %>
+
+    </article>
 
     </article>
 
