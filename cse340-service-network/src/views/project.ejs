@@ -44,76 +44,80 @@
     </div>
 
     <article class="detail-card">
-    <%- include('partials/messages') %>
-    <p><a class="action-link" href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
-
-
-      <span class="card-tag">COMMUNITY SERVICE</span>
-
-      <h2>About This Project</h2>
-
-      <p class="detail-description">
-        <%= project.description %>
-      </p>
-
-      <div class="detail-info-grid">
-
-        <div class="detail-info-item">
-          <span class="detail-label">PROJECT DATE</span>
-
-          <strong>
-            <%= new Date(project.date).toISOString().slice(0, 10) %>
-          </strong>
-        </div>
-
-        <div class="detail-info-item">
-          <span class="detail-label">LOCATION</span>
-
-          <strong>
-            <%= project.location %>
-          </strong>
-        </div>
-
-      </div>
-
-      <div class="detail-organization">
-        <span class="detail-label">PARTNER ORGANIZATION</span>
-
-        <h3>
-          <a href="/organization/<%= project.organization_id %>">
-            <%= project.organization_name %>
-          </a>
-        </h3>
-
+      <%- include('partials/messages') %>
         <p>
-          Discover more about the organization
-          supporting this community project.
+          <% if (isAdmin) { %>
+            <a class="action-link" href="/edit-project/<%= project.project_id %>">Edit Project</a>
+            <% } %>
         </p>
 
-        <a class="secondary-link" href="/organization/<%= project.organization_id %>">
-          View Organization Details &rarr;
-        </a>
-      </div>
 
-      <!-- PROJECT CATEGORIES - WEEK 03 -->
-      <section class="detail-organization">
-        <span class="detail-label">PROJECT CATEGORIES</span>
+        <span class="card-tag">COMMUNITY SERVICE</span>
 
-        <% if (categories && categories.length> 0) { %>
+        <h2>About This Project</h2>
 
-          <div class="category-tags">
-            <% categories.forEach((category)=> { %>
-              <a class="category-tag" href="/category/<%= category.category_id %>">
-                <%= category.name %>
-              </a>
-              <% }); %>
+        <p class="detail-description">
+          <%= project.description %>
+        </p>
+
+        <div class="detail-info-grid">
+
+          <div class="detail-info-item">
+            <span class="detail-label">PROJECT DATE</span>
+
+            <strong>
+              <%= new Date(project.date).toISOString().slice(0, 10) %>
+            </strong>
           </div>
 
-          <% } else { %>
-            <p>No categories assigned to this project.</p>
-            <% } %>
-      </section>
-      <p><a class="action-link" href="/project/<%= project.project_id %>/categories">Manage Categories</a></p>
+          <div class="detail-info-item">
+            <span class="detail-label">LOCATION</span>
+
+            <strong>
+              <%= project.location %>
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="detail-organization">
+          <span class="detail-label">PARTNER ORGANIZATION</span>
+
+          <h3>
+            <a href="/organization/<%= project.organization_id %>">
+              <%= project.organization_name %>
+            </a>
+          </h3>
+
+          <p>
+            Discover more about the organization
+            supporting this community project.
+          </p>
+
+          <a class="secondary-link" href="/organization/<%= project.organization_id %>">
+            View Organization Details &rarr;
+          </a>
+        </div>
+
+        <!-- PROJECT CATEGORIES - WEEK 03 -->
+        <section class="detail-organization">
+          <span class="detail-label">PROJECT CATEGORIES</span>
+
+          <% if (categories && categories.length> 0) { %>
+
+            <div class="category-tags">
+              <% categories.forEach((category)=> { %>
+                <a class="category-tag" href="/category/<%= category.category_id %>">
+                  <%= category.name %>
+                </a>
+                <% }); %>
+            </div>
+
+            <% } else { %>
+              <p>No categories assigned to this project.</p>
+              <% } %>
+        </section>
+        <p><a class="action-link" href="/project/<%= project.project_id %>/categories">Manage Categories</a></p>
 
     </article>
 

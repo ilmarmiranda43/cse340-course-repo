@@ -7,23 +7,27 @@
       <%= title %>
     </h1>
     <%- include('partials/messages') %>
-    <p><a class="action-link" href="/new-category">+ Create New Category</a></p>
+      <p>
+        <% if (isAdmin) { %>
+          <a class="action-link" href="/new-category">+ Create New Category</a>
+          <% } %>
+      </p>
 
-    <h2>Explore Our Categories</h2>
+      <h2>Explore Our Categories</h2>
 
-    <div class="card-grid">
-      <% if (categories && categories.length> 0) { %>
+      <div class="card-grid">
+        <% if (categories && categories.length> 0) { %>
 
-        <% categories.forEach((category)=> { %>
-          <a href="/category/<%= category.category_id %>">
-            <%= category.name %>
-          </a>
-          <% }); %>
+          <% categories.forEach((category)=> { %>
+            <a href="/category/<%= category.category_id %>">
+              <%= category.name %>
+            </a>
+            <% }); %>
 
-            <% } else { %>
-              <p>No categories are available.</p>
-              <% } %>
-    </div>
+              <% } else { %>
+                <p>No categories are available.</p>
+                <% } %>
+      </div>
   </main>
 
   <%- include('partials/footer') %>

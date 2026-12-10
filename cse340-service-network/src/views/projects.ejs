@@ -1,30 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>
-    <%= title %> | Service Network
-  </title>
-  <link rel="stylesheet" href="/css/projects.css">
-</head>
-
-<body>
-
-  <header class="site-header">
-    <nav class="nav-container" aria-label="Main navigation">
-      <a class="brand" href="/">Service Network</a>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/organizations">Organizations</a>
-        <a href="/projects" aria-current="page">Projects</a>
-        <a href="/categories">Categories</a>
-      </div>
-    </nav>
-  </header>
+<%- include('partials/header', { pageCss: '/css/projects.css' }) %>
 
   <main class="project-page">
+
     <div class="page-intro">
       <span class="eyebrow">OUR COMMUNITY</span>
 
@@ -36,65 +13,85 @@
       </p>
     </div>
 
-    <% if (projects && projects.length> 0) { %>
     <%- include('partials/messages') %>
-    <p><a class="action-link" href="/new-project">+ Create New Project</a></p>
 
-      <div class="project-grid">
+      <% if (isAdmin) { %>
+        <p>
+          <a class="action-link" href="/new-project">
+            + Create New Project
+          </a>
+        </p>
+        <% } %>
 
-        <% projects.forEach((project)=> { %>
-          <article class="project-card">
+          <% if (projects && projects.length> 0) { %>
 
-            <div class="card-content">
-              <span class="card-tag">COMMUNITY SERVICE</span>
+            <div class="project-grid">
 
-              <h2>
-                <a href="/project/<%= project.project_id %>">
-                  <%= project.title %>
-                </a>
-              </h2>
+              <% projects.forEach((project)=> { %>
 
-              <p class="card-description">
-                <%= project.description %>
-              </p>
+                <article class="project-card">
 
-              <div class="card-details">
-                <p>
-                  <strong>Date:</strong>
-                  <%= new Date(project.date).toISOString().slice(0, 10) %>
-                </p>
+                  <div class="card-content">
 
-                <p>
-                  <strong>Location:</strong>
-                  <%= project.location %>
-                </p>
-              </div>
+                    <span class="card-tag">COMMUNITY SERVICE</span>
 
-              <div class="card-footer">
-                <span>Partner Organization</span>
+                    <h2>
+                      <a href="/project/<%= project.project_id %>">
+                        <%= project.title %>
+                      </a>
+                    </h2>
 
-                <a href="/organization/<%= project.organization_id %>">
-                  <%= project.organization_name %>
-                </a>
-              </div>
+                    <p class="card-description">
+                      <%= project.description %>
+                    </p>
 
-              <a class="details-link" href="/project/<%= project.project_id %>">
-                View Project Details &rarr;
-              </a>
+                    <div class="card-details">
+
+                      <p>
+                        <strong>Date:</strong>
+                        <%= new Date(project.date).toISOString().slice(0, 10) %>
+                      </p>
+
+                      <p>
+                        <strong>Location:</strong>
+                        <%= project.location %>
+                      </p>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                      <span>Partner Organization</span>
+
+                      <a href="/organization/<%= project.organization_id %>">
+                        <%= project.organization_name %>
+                      </a>
+
+                    </div>
+
+                    <a class="details-link" href="/project/<%= project.project_id %>">
+                      View Project Details &rarr;
+                    </a>
+
+                  </div>
+
+                </article>
+
+                <% }); %>
+
             </div>
 
-          </article>
-          <% }); %>
+            <% } else { %>
 
-      </div>
-      <% } else { %>
-        <div class="empty-state">
-          <h2>No Upcoming Projects</h2>
-          <p>Please check back soon for new opportunities.</p>
-        </div>
-        <% } %>
+              <div class="empty-state">
+                <h2>No Upcoming Projects</h2>
+                <p>Please check back soon for new opportunities.</p>
+              </div>
+
+              <% } %>
+
   </main>
 
-</body>
+  </body>
 
-</html>
+  </html>

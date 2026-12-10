@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+    <main class="dashboard-page">
+
+        <h1>
+            <%= title %>
+        </h1>
+
+        <section class="dashboard-card">
+
+            <h2>Welcome, <%= name %>!</h2>
+
+            <p><strong>Name:</strong>
+                <%= name %>
+            </p>
+
+            <p><strong>Email:</strong>
+                <%= email %>
+            </p>
+
+            <p><strong>Role:</strong>
+                <%= role %>
+            </p>
+
+        </section>
+
+        <% if (isAdmin) { %>
+
+            <section class="dashboard-card">
+
+                <h2>Administration</h2>
+
+                <p>Manage the Service Network application.</p>
+
+                <ul>
+                    <li>
+                        <% if (isAdmin) { %>
+                            <a href="/users">View Registered Users</a>
+                            <% } %>
+                    </li>
+
+                    <li>
+                        <a href="/new-organization">
+                            Add New Organization
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/new-project">
+                            Add New Project
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/new-category">
+                            Add New Category
+                        </a>
+                    </li>
+                </ul>
+
+            </section>
+
+            <% } %>
+
+    </main>
+
+    <%- include('partials/footer') %>
